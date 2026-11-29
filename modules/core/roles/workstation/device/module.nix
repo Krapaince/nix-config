@@ -17,7 +17,7 @@ in
         {
           name = "desc:BNQ BenQ GL2450H W9G02923019";
           relativeTo = "eDP-1";
-          direction = "east";
+          direction = "north";
         }
         {
           name = "desc:Panasonic Industry Company Panasonic-TV 0x01010101";
