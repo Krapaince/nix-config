@@ -80,10 +80,10 @@
     "nix-config-work": {
       "flake": false,
       "locked": {
-        "lastModified": 1791904651,
-        "narHash": "sha256-09Sl9svDfDAXX0BiqfwUT05GZAIDXGoXNZa6Wyp8a3o=",
+        "lastModified": 1796034783,
+        "narHash": "sha256-PiK0b8fkeNdT8+v5H59CyDSPNjmtTaV5la91eCHy0h0=",
         "ref": "master",
-        "rev": "2b6077df86742a40f254ab8c53250b25dc110f9b",
+        "rev": "0d6e835fbf0b6455ed77ed4697ce2e949d8d527e",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@gitlab.com/Krapaince/nix-config-work.git"
@@ -144,10 +144,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1794868037,
-        "narHash": "sha256-UOpkRKw3gGTrOSqqtcreRowyjDlKAF1rTUj/Uv9VEmA=",
+        "lastModified": 1796034525,
+        "narHash": "sha256-7JTmIzimzRm6x2vS6gjYw3NbxGFJUSGBpCYn8h43TNM=",
         "ref": "master",
-        "rev": "85cf2f1d75fdb375c318d831f1afd903f90115f2",
+        "rev": "aabce1116f755a32f0b37d12c656eb5aa6c617d9",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@gitlab.com/Krapaince/nix-config-secret.git"
