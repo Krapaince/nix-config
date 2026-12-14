@@ -1,0 +1,36 @@
+# Reference: https://github.com/notashelf/watt/blob/main/docs/configuring.md
+#
+# amd-pstate-epp only exposes the powersave/performance governors; the EPP hint
+# is what actually drives frequency selection, so we tune EPP and leave boost to
+# the firmware instead of toggling it from userspace (which caused video stutter).
+
+# Thermal: only trim boost, and only near the real limit (Tctl max is 95 °C).
+[[rule]]
+if       = { is-more-than = 92.0, value = "$cpu-temperature" }
+name     = "thermal-protection"
+priority = 100
+
+cpu.turbo = { if = "?turbo-available", then = false }
+
+# Battery: save power through the EPP hint, not by starving the CPU.
+[[rule]]
+if       = "?discharging"
+name     = "battery"
+priority = 50
+
+cpu.governor                      = { if.is-governor-available = "powersave", then = "powersave" }
+cpu.energy-performance-preference = { first-available-energy-performance-preference = [ "balance_power", "power" ] }
+cpu.energy-perf-bias              = { first-available-energy-perf-bias = [ "balance-power", "power" ] }
+cpu.turbo                         = { if = "?turbo-available", then = true }
+power.platform-profile            = { first-available-platform-profile = [ "low-power", "quiet" ] }
+
+# Charger: let amd-pstate-epp + EPP decide when to boost.
+[[rule]]
+name     = "charger"
+priority = 0
+
+cpu.governor                      = { if.is-governor-available = "powersave", then = "powersave" }
+cpu.energy-performance-preference = { first-available-energy-performance-preference = [ "balance_performance", "default" ] }
+cpu.energy-perf-bias              = { first-available-energy-perf-bias = [ "balance-performance", "normal" ] }
+cpu.turbo                         = { if = "?turbo-available", then = true }
+power.platform-profile            = { first-available-platform-profile = [ "balanced" ] }

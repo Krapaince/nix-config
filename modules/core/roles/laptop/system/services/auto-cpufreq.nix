@@ -3,7 +3,7 @@
   # nixos-hardware enables this service
   services.tlp.enable = lib.mkForce false;
   services.auto-cpufreq = {
-    enable = lib.mkDefault true;
+    enable = lib.mkDefault false;
     settings = {
       charger = {
         governor = "balanced";
