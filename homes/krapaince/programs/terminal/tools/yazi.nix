@@ -53,7 +53,7 @@ mkMerge [
               {
                 on = [ "<C-n>" ];
                 run = ''
-                  shell '${dragon} -x -T "$1"' --confirm
+                  shell '${dragon} -x -T "%h"' --confirm
                 '';
               }
             ])
@@ -69,19 +69,19 @@ mkMerge [
         opener = {
           text = [
             {
-              run = ''${getExe pkgs.neovim} "$@"'';
+              run = "${getExe pkgs.neovim} %s";
               block = true;
             }
           ];
           image = mkIf sys.video.enable [
             {
-              run = ''${getExe pkgs.imv} "$@"'';
+              run = "${getExe pkgs.imv} %s";
               orphan = true;
             }
           ];
           pdf = mkIf sys.video.enable [
             {
-              run = ''${getExe pkgs.zathura} "$@"'';
+              run = "${getExe pkgs.zathura} %s";
               orphan = true;
             }
           ];
